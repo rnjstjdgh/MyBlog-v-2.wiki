@@ -8,7 +8,8 @@
     * prometheus rule example: 
         * https://alex.dzyoba.com/blog/prometheus-alerts/
 
-    * [alertmanager -> 외부 메신저(ex slack)]으로 보낼 때 template을 지정하는 방법: https://medium.com/quiq-blog/better-slack-alerts-from-prometheus-49125c8c672b
+    * [alertmanager -> 외부 메신저(ex slack)]으로 보낼 때 template을 지정하는 방법: 
+        * https://medium.com/quiq-blog/better-slack-alerts-from-prometheus-49125c8c672b
 
 2.  alertmanager -> grafana datasource 방법을 찾아본 후
 3.  loki -> alertmanager 방법도 연동 되는지 확인해 보자
