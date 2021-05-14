@@ -98,4 +98,28 @@
     * https://m.blog.naver.com/PostView.nhn?blogId=blueday9404&logNo=221267712539&proxyReferer=https:%2F%2Fwww.google.com%2F
     * https://blog.naver.com/PostView.nhn?blogId=choda100&logNo=220848908601
 -----------------------------------------------  
+
+
+
+# alertmanager 외부 api호완 가능성?
+
+## 1.  외부에서 alertmanager api를 사용해 alert push가능?
+
+1.  직접 alertmanager api를 콜하는 방식
+    * 참고: https://gist.github.com/cherti/61ec48deaaab7d288c9fcf17e700853a
+         * linux server에서 sh로 실행시킨 결과 잘 push되는 것을 확인
+         * push된 후, notify도 잘 동작하는 것을 확인
+---------------------------------
+* but 공식문서에서는 prometheus의 TSDB를 통해 alert을 보내는 것을 권장하고 클라이언트에서 직접 alert을 push하는 것을 추천하지 않음
+    * https://prometheus.io/docs/alerting/latest/clients/
+    * 클라이언트에서 직접 보낼 때의 문제점에 대해 공부
+        * alert이 발생된 원인에 대한 정보들이 기록이 안됨
+--------------------------------
+
+
+## 2.  prometheus metric 형태로 노출 시키는 방식( 이 방식으로 가자)
+
+* (target event trigger -> prometheus rule -> alertmanager)
+
+
     
