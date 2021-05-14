@@ -62,5 +62,42 @@
         * tanent_id는 multi tanent로 실행 안할 시(auth_enabled: false) fake가 이름이다.
 
     2.  rule이 trigger 되었을 때 어느 alertmanager로 보낼지
+
+
+# slack 말고 email로도 alert 보내기
+
+* SMTP서버가 alertmanager에 내장되어 있는 것은 아님
+
+* 따라서, local에 별도로 smtp server를 올리거나 이미 올라가 있는(ex> smtp.gmail.com:587) smtp 서버를 이용해야 할 것으로 보임
+
+    * 전자의 경우 내부망에서 자유롭게 메일을 보낼 수 있으나 별도의 smtp서버 설치를 해야할 듯
+    * 후자의 경우 별도의 smtp서버 설치는 필요 없으나 외부 smtp서버를 사용하기 때문에 내부망에서 메일 주고받지 못할 듯
+
+* 우선 둘 다 한번 해보자
+## 1.  이미 올라가 있는 smtp 사용(smtp.gmail.com:587)
+* ![image](https://user-images.githubusercontent.com/41561652/118256396-61229200-b4e8-11eb-98dc-e43e8e1b9f43.png)
+
+    1.  gshgsh0831@gmail.com에서 gshgsh0831@gmail.com으로 메일을 보낼 것이다.
+    2.  그때 smpt서버는 smtp.gmail.com:587을 이용할 것이다.
+        1.  smtp.gmail.com:587의 auth_username은 mail_id@gmail.com 이다.
+        2.  smtp.gmail.com:587의 auth_identity은 mail_id@gmail.com 이다.
+        3.  smtp.gmail.com:587의 auth_password은 password 이다.
+
+    * google smtp를 사용하기 위해선 app password를 별도로 만들어 주는 것이 안전! 
+        * google app password 만들기: https://codewizardly.com/prometheus-on-aws-ec2-part4/
+
+    * google smtp를 쓰면서 google이 아닌 계정에 대해서도 메일 주고받기 가능?
+        * ex> ![image](https://user-images.githubusercontent.com/41561652/118256435-6a136380-b4e8-11eb-9ba6-5a3615325fda.png)
+        * 보내는 사람은 무조건 google 계정이어야 하고 받는 사람은 다른 메일 서비스 사용자도 가능
+
+## 2.  local에 smtp를 설치 후 사용
+
+* smtp서버를 직접 설치하는 번거로움만 빼고는 이게 자체 smtp서버를 만들어 쓰는 것이기 때문에 훨씬 더 좋은 방법으로 보임
+
+* windows smtp server 구축: 
+    * https://m.blog.naver.com/PostView.nhn?blogId=blueday9404&logNo=221267712539&proxyReferer=https:%2F%2Fwww.google.com%2F
+    * https://blog.naver.com/PostView.nhn?blogId=choda100&logNo=220848908601
+-----------------------------------------------
+* 결론적으론, 고객사 서버에 smtp서버가 자체적으로 설치되어 있다고 가정하고 거기에 대한 설정 정보만 alertmanager.yml에 입력하면 email alert이 동작할 것으로 보임
   
     
