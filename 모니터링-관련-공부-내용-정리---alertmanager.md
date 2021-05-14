@@ -16,7 +16,8 @@
 # 공부 내용(Prometheus rules => alertManager => slack web hook api)
 
 1.  rule
-* example: ![image](/uploads/b4799c4faa2f9a2c9c3f95ae88b5d59f/image.png)
+* example: ![image](https://user-images.githubusercontent.com/41561652/118255939-d5a90100-b4e7-11eb-90d0-71fb5bb570db.png)
+
 
 * groups : 하나의 단위를 묶는 것
 * rules: 복수개의 alert을 묶는 단위
@@ -31,7 +32,7 @@
 * alertManager는 labels정보와 annotation 정보를 받게 되면 적절한 벤더(email or slack)으로 전달 받은 정보를 적절하게 뿌려주는 역할
 
 2.  alertManager
-* example: ![image](/uploads/55791c577fd2cf4d0b7de2d8c1dab760/image.png)
+* example: ![image](https://user-images.githubusercontent.com/41561652/118255965-df326900-b4e7-11eb-8ed8-84ca1a4d2b0c.png)
 
 * global: 전역 설정
 * route: 
@@ -54,7 +55,7 @@
 * loki 설정에서 ruler 설정을 통해
     1.  loki에서 평가할 rule 파일 위치가 어디 있는지
         * rule 파일 위치 주의할 것!
-        * ![image](/uploads/e4ef922ee5a8e7c00db8ec713f7535d6/image.png)
+        * ![image](https://user-images.githubusercontent.com/41561652/118256001-ed808500-b4e7-11eb-9754-2488557e616a.png)
         * 루트 경로 기준으로 경로를 잡아야 한다.
         * tanent_id는 multi tanent로 실행 안할 시(auth_enabled: false) fake가 이름이다.
 
