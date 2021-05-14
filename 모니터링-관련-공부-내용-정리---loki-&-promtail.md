@@ -75,3 +75,56 @@
     * promtail이 push한 log를 distributor가 ingester가 처리하기 좋게끔(+ sharding / replication도 포함) 분배해 주고 ingester는 이를 chunk형태로 in-memory db에 쌓아 두다가 특정 크기나 주기가 되면 long-term db에 flush한다.
 
     * 이때 flush되는 chunk단위에 효과적으로 접근하기 위해 index store를 따로 두고 index는 여기에 별도로 저장해 둔다.
+
+---------------------------------------
+
+
+* loki 구조
+![image](https://user-images.githubusercontent.com/41561652/118257811-01c58180-b4ea-11eb-9123-53dd336bbc01.png)
+* target application에서 쓰는 log파일의 경로를 promtail설정에 등록해 주면 promtail이 알아서 해당 로그를 읽어와 loki server로 push해주고 loki server에선 push받은 data를 잘 저장해 두었다가 query가 오면 적절하게 뿌려준다.
+
+* metric의 경우 기본적으로 시계열이고 exporter가 그때그때 노출하는 정보에 시간값을 추가해 DB에 저장하면 되는데, log의 경우 동일하게 저장되는 구조인지 살펴보자
+
+  * 일반적인 경우(loki에 수집된 시간과 로그가 작성된 시간이 동일할 때)
+
+    * ![image](https://user-images.githubusercontent.com/41561652/118257831-09852600-b4ea-11eb-95bf-ce81c355ef5b.png)
+
+  * 시간이 안 맞을 경우
+
+    * ![image](https://user-images.githubusercontent.com/41561652/118257844-0e49da00-b4ea-11eb-9265-89457be0b8d4.png)
+
+    * 이런 로그를 보면 실제 target application이 log를 wirte한 시점과 promtail이 해당 log 파일을 읽은 시간이 따로 놀고 있다. (log가 작성된 시각과 promtail에 의해 수집된 시각이 따로 놀고 있음)
+
+    * grafana는 로그가 loki에 실제로 수집된 시간을 기준으로 시각화를 한다.
+
+    * 실제 target application과 promtail이 동시에 구동 중이라면 application에서 log를 write한 시점과 promtail에서 read한 시점이 거의 일치할 것이기 때문에 문제가 되지 않는다.
+
+    * 하지만 promtail이나 loki가 중간에 down된 후 다시 로그파일을 읽게 되면 시간이 안맞을 수 있을 우려가 있다.
+
+      * 이렇게 되면 promtail-loki가 구동중이지 않을 때 작성된 로그 정보는 못쓰는 것 아닌가?
+
+      * 실제 log가 작성된 시간을 기준으로 시각화를 시킬 수 있는 방법이 있을까?
+
+        * promtail의 config에서 path를 직접 지정하는 방식 말고도 여러 scrapping 방식이 있는것 같고 grafana가 인식할 수 있는 log format도 다양한것 같아서 이에 대해 더 알아보고 판단해 보자
+
+## 그래서 찾아본 것
+
+## promtail pipelines(https://grafana.com/docs/loki/latest/clients/promtail/pipelines/)
+
+* promtail이 log 파일로 부터 log정보를 읽어올 때 원본 log를 특정 형식으로 변환 및 가공하는 절차
+* 한줄의 log line 단위로 이루어 짐
+    1. Parsing stage
+        * log 한 라인을 파싱해서 데이터를 추출하는 단계
+        * 여기서 추출된 데이터는 다음 단계에서 사용된다.
+    2.  Transform stages
+        * 1단계에서 추출된 데이터를 특정 형식(json / regex....)으로 변환하는 단계
+    3.  Action stages
+        * 이전 단계에서 추출된 데이터를 가져와서 특정 행위를 하는 단계
+        * 가능한 행위의 종류
+            1.  label을 추가하거나 변경
+            2.  timestamp 변경
+            3.  content 변경
+            4.  추출된 데이터 기반으로 메트릭 생성
+    4.  Filtering stages
+        * 특정 조건을 사용해 필터링
+![image](https://user-images.githubusercontent.com/41561652/118257865-16a21500-b4ea-11eb-88c8-ef5ca9d00c64.png)
