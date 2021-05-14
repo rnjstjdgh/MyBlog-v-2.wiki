@@ -5,7 +5,8 @@
 
 
 1.  기본적인 prometheus rule -> alertmanager 부터 시작하고
-    * prometheus rule example: https://alex.dzyoba.com/blog/prometheus-alerts/
+    * prometheus rule example: 
+        * https://alex.dzyoba.com/blog/prometheus-alerts/
 
     * [alertmanager -> 외부 메신저(ex slack)]으로 보낼 때 template을 지정하는 방법: https://medium.com/quiq-blog/better-slack-alerts-from-prometheus-49125c8c672b
 
