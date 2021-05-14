@@ -97,7 +97,5 @@
 * windows smtp server 구축: 
     * https://m.blog.naver.com/PostView.nhn?blogId=blueday9404&logNo=221267712539&proxyReferer=https:%2F%2Fwww.google.com%2F
     * https://blog.naver.com/PostView.nhn?blogId=choda100&logNo=220848908601
------------------------------------------------
-* 결론적으론, 고객사 서버에 smtp서버가 자체적으로 설치되어 있다고 가정하고 거기에 대한 설정 정보만 alertmanager.yml에 입력하면 email alert이 동작할 것으로 보임
-  
+-----------------------------------------------  
     
