@@ -1,4 +1,7 @@
-* 강좌 링크: https://www.udemy.com/course/java-application-performance-and-memory-management/learn/lecture/13816100?start=15#overview
+* 강좌 링크: https://www.udemy.com/course/java-application-performance-and-memory-management/learn/lecture/13816100?
+* the java 코드를 조작하는 다양한 방법: https://docs.google.com/document/d/11zgALhqn3igwfs4xc9cYdRPlyS84M6ba_6xz0I2M-Ik/edit
+
+start=15#overview
 
 ## Course Overview
 
@@ -7,3 +10,19 @@
     2.  application speed(속도)
 
 * java 언어적인 측면이 아니라 JVM 실행 환경적인 측면에 대한 내용이 주를 이룰 것임
+-----------------------------------------------
+## 2.  Just in time compiler와 코드 캐시
+
+* JIT 컴파일러
+    * 기본적으로 JVM은 바이트코드를 인터프리팅 방식으로 실행
+        * 바이트코드를 직접 실행하기 때문에 native보다 느림
+        * 인터프리팅 방식은 컴파일 방식보다 느릴 수 밖에 없음(한줄 한줄 실행하기 때문에 전체를 보며 최적화가 어려움)
+    * JVM 실행 환경을 모니터링 하면서 [자주 실행되는 | 복잡한 | 시간이 많이 걸리는] 블록을 bytecode => native code로 컴파일 하며 최적화를 한다.
+    * 모니터링 및 컴파일 과정은 JVM내의 별도의 스레드를 통해 수행된다.
+        * 따라서, 코드 실행 성능에는 영향을 주지 않음
+    * JIT 컴파일러가 어떻게 동작하느냐에 따라 성능이 달라질 수 있다.
+        * 어떤 부분을 언제 컴파일 하고 언제 caching할지??
+        * 컴파일 할 때에도 0(컴파일 안함)~4까지의 수준이 있다.(jvm은 프로파일링을 통해 얻은 데이터를 기반으로 이 수준을 결정)
+        * 이러한 요소 중에 개발자 수준 커스텀 가능한 요소가 있을까?!
+
+
