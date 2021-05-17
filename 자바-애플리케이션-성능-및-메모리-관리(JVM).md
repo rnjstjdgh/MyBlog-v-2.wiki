@@ -31,3 +31,18 @@
     * cache size, 컴파일이 어떻게 일어나는지 등은 application 실행 시 특정 flag 전달을 통해 확인할 수 있고 필요 시 외부 모니터링 툴과 연동할 수도 있음(그때그때 필요 시 찾아보면 되는 요소)
 
 ## 3. JVM선택
+* 실행 시 여러 flag를 통해 컴파일 옵션을 줄 수 있다. => 튜닝 가능한 지점
+
+* java -XX:+PrintFlagsFinal : java 실행 시 지정할 수 있는 flag들을 보여준다.
+
+* 성능에 영향을 줄 수 있는 요소(컴파일러 튜닝)
+    1.  컴파일 프로세스를 실행하는 데 사용할 수 있는 스레드 수
+        * CICompilerCount flag
+        * jinfo -flag CICompilerCount [pid] 명령어를 통해 CICompilerCount의 기본 값을 알 수 있음
+        * 기본값은 3개
+        * [-XXLCICompilerCount=n] flag를 통해 실행되는 application의 컴파일 용 스레드 수를 지정할 수 있음
+
+    2.  네이티브 컴파일의 임계값(동일한 메소드가 몇번 수행 될 때, 컴파일하는 것으로 판단 할 것인가?)
+        * [-XX:CompileThreshold=n] flag를 통해 실행되는 application의 임계 값을 지정 가능
+        * 기본값은 10000
+
