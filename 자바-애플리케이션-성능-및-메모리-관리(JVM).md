@@ -69,6 +69,7 @@
  
 * call by value(primitive) vs call by reference(object) 복습
 * final 키워드 학습
+* 참고자료: https://djkeh.github.io/articles/Why-should-final-member-variables-be-conventionally-static-in-Java-kor/
     * 기본 개념: final의 의미는 최종적이란 뜻을 가지고 있습니다. final 필드는 초기값이 저장되면 최종적인 값이 되어 프로그램 실행 도중에 수정을 할 수 없습니다.
         * final 필드: 
             * 값 초기화 후 변경 불가
@@ -86,6 +87,8 @@
         1.  코드에 의도를 명확하게 하기 위해
         2.  final 키워드를 사용하면 자바 컴파일러가 최적화 할 수 있음(final 키워드를 쓰면 변경 불가하기 때문에 인라이닝을 할 수 있다)
 
-
+    * const vs final
+        * const: 한번 초기화 되면 값 자체가 변하면 안됨
+        * final: 한번 초기화 되면 레퍼런스는 변하면 안 되지만 레퍼런스가 가리키는 객체의 상태는 변해도 된다
 
 
