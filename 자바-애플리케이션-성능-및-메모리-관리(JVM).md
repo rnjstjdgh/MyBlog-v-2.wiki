@@ -93,8 +93,8 @@
 |제목|`c++ const`|`java final`|
 |------|---|---|
 |선언과 동시에 초기화?|초기화 해야 함 ![image](https://user-images.githubusercontent.com/41561652/118770063-d8c33900-b8bb-11eb-9802-ddcdedcdb2de.png)|초기화 안해도 됨![image](https://user-images.githubusercontent.com/41561652/118771684-ccd87680-b8bd-11eb-8e62-9ec2a203d36b.png)|
-|테스트1|테스트2|테스트3|
-|테스트1|테스트2|테스트3|
+|객체의 참조의 경우 참조되는 객체의 상태를 변경하는 것이 가능?|불가![image](https://user-images.githubusercontent.com/41561652/118770923-d9100400-b8bc-11eb-8c7f-7a3bf6aaa4bf.png) ![image](https://user-images.githubusercontent.com/41561652/118771111-1a081880-b8bd-11eb-8dd9-488da9207edc.png)|가능![image](https://user-images.githubusercontent.com/41561652/118771799-ed083580-b8bd-11eb-8450-218369119498.png)|
+|객체의 참조의 경우 참조되는 객체 자체를 바꾸는 것이 가능?|가능 ![image](https://user-images.githubusercontent.com/41561652/118770816-bb429f00-b8bc-11eb-8ff3-a790b8f84507.png)|불가능 ![image](https://user-images.githubusercontent.com/41561652/118771872-04472300-b8be-11eb-8cff-c2cc9f10f013.png)|
 --------------------------------
         * `c++ const`
             * 선언과 동시에 초기화 되어야 함
