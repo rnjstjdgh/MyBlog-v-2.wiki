@@ -101,8 +101,15 @@
 
 
         * `java final`
-            * 
-            * 객체의 참조의 경우 한번 지정된 참조의 경우 참조를 바꿀 순 없지만 참조하고 있는 객체의 상태를 변경하는 것은 가능
+            * 선언과 동시에 초기화 되어야 할 필요 없음 => (final은 한 번만 초기화 될 수 있다는 의미임)
+                * ![image](https://user-images.githubusercontent.com/41561652/118771399-78cd9200-b8bd-11eb-862b-ad8d570f48a2.png)
+                * ![image](https://user-images.githubusercontent.com/41561652/118771684-ccd87680-b8bd-11eb-8e62-9ec2a203d36b.png)
+
+            * 객체의 참조의 경우 참조되는 객체의 상태를 변경하는 것이 가능
+                * ![image](https://user-images.githubusercontent.com/41561652/118771799-ed083580-b8bd-11eb-8450-218369119498.png)
+            * 객체의 참조의 경우 참조되는 객체 자체를 바꾸는 것은 불가능
+                * ![image](https://user-images.githubusercontent.com/41561652/118771872-04472300-b8be-11eb-8cff-c2cc9f10f013.png)
+
 
              
 
