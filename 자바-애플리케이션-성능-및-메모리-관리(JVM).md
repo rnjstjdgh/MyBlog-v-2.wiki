@@ -132,6 +132,7 @@
         * 또한 자연스럽게 escaping reference로 인한 문제상황도 발생하지 않음
         * 즉, escaping reference가 발생한 참조 객체에 대해 변경할 수 있는 모든 수단을 막아 둔 interface type으로 리턴을 시키는 것
         * 가장 우아한 해결책
+        * 이 방법에서도 클라이언트 코드에서 구현체로 type casting 하게 되면 escaping reference가 발생 하긴 하나 이렇게 까지 클라이언트가 실수하지는 않을 것임..
 
 ------------------------
 * 정리
