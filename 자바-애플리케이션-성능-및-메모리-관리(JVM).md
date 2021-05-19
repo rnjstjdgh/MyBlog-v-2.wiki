@@ -133,6 +133,14 @@
         * 즉, escaping reference가 발생한 참조 객체에 대해 변경할 수 있는 모든 수단을 막아 둔 interface type으로 리턴을 시키는 것
         * 가장 우아한 해결책
 
+------------------------
+* 정리
+    * 캡슐화를 목적으로 선언 되어 있는 필드 중 `mutable한 객체의 직접적인 레퍼런스`가 객체 바깥으로 세어 나갈 수 있는 것을 escaping reference라 함
+    * 주로 mutable한 객체의 레퍼런스를 리턴하는 메소드를 통해 escaping reference가 발생
+    * immutable한 타입의 경우는 이러한 문제가 발생하지 않는다
+    * escaping reference 문제의 해결책
+        * immutable한 객체의 복사본 리턴 or read only interface 정의 후 그걸 리턴
+------------------------
 
              
  
