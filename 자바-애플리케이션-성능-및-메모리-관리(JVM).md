@@ -89,6 +89,20 @@
 
     * const vs final
         * 둘은 정확히 같은 개념? => 답은 아니다!
-        * |--|--|
+        * `c++ const`
+            * 선언과 동시에 초기화 되어야 함
+               * ![image](https://user-images.githubusercontent.com/41561652/118770063-d8c33900-b8bb-11eb-9802-ddcdedcdb2de.png)
+            * 객체의 참조의 경우 참조되는 객체의 상태를 변경하는 것이 불가능(참조 되는 객체가 상수가 된다)
+                * ![image](https://user-images.githubusercontent.com/41561652/118770923-d9100400-b8bc-11eb-8c7f-7a3bf6aaa4bf.png)
+                * ![image](https://user-images.githubusercontent.com/41561652/118771111-1a081880-b8bd-11eb-8dd9-488da9207edc.png)
+
+            * 객체의 참조의 경우 참조되는 객체 자체를 바꾸는 것은 가능
+                * ![image](https://user-images.githubusercontent.com/41561652/118770816-bb429f00-b8bc-11eb-8ff3-a790b8f84507.png)
+
+
+        * `java final`
+            * 
+            * 객체의 참조의 경우 한번 지정된 참조의 경우 참조를 바꿀 순 없지만 참조하고 있는 객체의 상태를 변경하는 것은 가능
+
              
 
