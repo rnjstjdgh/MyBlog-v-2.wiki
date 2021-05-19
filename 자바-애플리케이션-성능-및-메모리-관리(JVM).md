@@ -96,7 +96,10 @@
 |객체의 참조의 경우 참조되는 객체의 상태를 변경하는 것이 가능?|불가 ![image](https://user-images.githubusercontent.com/41561652/118770923-d9100400-b8bc-11eb-8c7f-7a3bf6aaa4bf.png) ![image](https://user-images.githubusercontent.com/41561652/118771111-1a081880-b8bd-11eb-8dd9-488da9207edc.png)|가능 ![image](https://user-images.githubusercontent.com/41561652/118771799-ed083580-b8bd-11eb-8450-218369119498.png)|
 |객체의 참조의 경우 참조되는 객체 자체를 바꾸는 것이 가능?|가능 ![image](https://user-images.githubusercontent.com/41561652/118770816-bb429f00-b8bc-11eb-8ff3-a790b8f84507.png)|불가능 ![image](https://user-images.githubusercontent.com/41561652/118771872-04472300-b8be-11eb-8cff-c2cc9f10f013.png)|
 --------------------------------
-
+* 정리
+    1.  final변수의 의미는 한번만 참조를 지정할 수 있다는 것
+    2.  즉, final변수가 참조하고 있는 객체의 상태는 언제든 바뀔 수 있다.
+    3.  final을 쓰면 컴파일러에 의해 선택적으로 인라인 처리가 될 수 있기 때문에 성능상의 이익을 얻을 수 있다(최적화 요소)
 
 
              
