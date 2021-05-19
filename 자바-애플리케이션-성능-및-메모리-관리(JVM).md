@@ -89,6 +89,13 @@
 
     * const vs final
         * 둘은 정확히 같은 개념? => 답은 아니다!
+--------------------------------
+|제목|`c++ const`|`java final`|
+|------|---|---|
+|선언과 동시에 초기화?|초기화 해야 함 ![image](https://user-images.githubusercontent.com/41561652/118770063-d8c33900-b8bb-11eb-9802-ddcdedcdb2de.png)|초기화 안해도 됨![image](https://user-images.githubusercontent.com/41561652/118771684-ccd87680-b8bd-11eb-8e62-9ec2a203d36b.png)|
+|테스트1|테스트2|테스트3|
+|테스트1|테스트2|테스트3|
+--------------------------------
         * `c++ const`
             * 선언과 동시에 초기화 되어야 함
                * ![image](https://user-images.githubusercontent.com/41561652/118770063-d8c33900-b8bb-11eb-9802-ddcdedcdb2de.png)
