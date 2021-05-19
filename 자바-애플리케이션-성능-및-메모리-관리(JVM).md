@@ -146,5 +146,8 @@
 ## 9. The Metaspace and internal JVM memory optimisation
 
 * Metaspace란?
-    * 
+    * 백기선님 강의의 메소드 영역을 의미하는 듯
+    * ![image](https://user-images.githubusercontent.com/41561652/118812047-abd94b00-b8e8-11eb-8200-6d8dab336e5c.png)
+    * ![image](https://user-images.githubusercontent.com/41561652/118812077-b4318600-b8e8-11eb-8168-999485df7973.png)
+
  
