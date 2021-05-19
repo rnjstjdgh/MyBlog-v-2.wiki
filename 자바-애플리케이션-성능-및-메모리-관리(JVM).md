@@ -143,5 +143,8 @@
         * immutable한 객체의 복사본 리턴 or read only interface 정의 후 그걸 리턴
 ------------------------
 
-             
+## 9. The Metaspace and internal JVM memory optimisation
+
+* Metaspace란?
+    * 
  
