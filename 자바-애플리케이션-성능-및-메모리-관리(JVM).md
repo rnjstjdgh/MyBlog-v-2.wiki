@@ -168,5 +168,5 @@
         * 또는 명시적으로 intern()을 호출해 copy가 생성되는 경우, copy를 만들지 않고 string pool에서 찾아보고 있으면 그걸 참조하도록 할 수 있음
             * https://www.latera.kr/blog/2019-02-09-java-string-intern/
             * ![image](https://user-images.githubusercontent.com/41561652/118900959-1fad3f00-b94d-11eb-9814-5a9e64934b03.png)
-
+    * 이러한 string pool은 java 8 이상부턴 힙에 있다.(그 전에는 perm Gen에 있었음) => String pool도 GC 대상
  
