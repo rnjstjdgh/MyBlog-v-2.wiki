@@ -246,9 +246,33 @@
             * 따라서 user code가 finalize method에 들어가는 것은 말이 안됨
             * finalized method에 무한 루프를 넣으면 GC Thread가 해당 메소드에서 무한루프에 빠짐 => GC 장애 발생 (더군다나 finalize method에선 에러도 발생이 안됨)
 
-* java에선 memory leak이 불가능하다!
-    * 왜>?
-        * 
+* java에선 memory leak이 불가능하다?
+    * 우선 기본적으로 GC는 unreachable한 객체를 대상으로 발생한다.
+    * 사용하지는 않지만 참조되고 있는 객체가 지속적으로 늘어나게 되면 약간의 메모리 누수 발생(이를 soft leak이라고 함)
+    * 즉, 참조하고 있지만 사용하고 있지 않은 객체가 런타임에 지속적으로 생길 경우 메모리 누수가 발생할 수 있다. 
+    * soft leak의 경우에도 힙 사용량이 힙 max size를 넘어가는 일은 없다.
+        * because> survivor 0 또는 survivor 1영역은 항상 비어있기 때문!
 
 
+## 14. GC 개념
+* 가장 일반적인 GC => Mark & Sweep
+    * Mark하는 과정에서 stop the world 발생
+    * 사용중인 객체가 많을 수록 stop the world 시간이 길어짐
+    * 따라서 사용중인 객체를 generation별로 관리
+        * 전체를 대상으로 항상 GC를 수행하는 것 보다 구간을 나눠서 선택적으로 하는것이 더 효율적
+        * 특히, 일반적으로 한번의 GC에서 살아남은 객체는 다음 GC에서도 살아남을 가능성이 높음
+            * 이런 객체를 old gen으로 보내고 빨리 소멸될 객체를 young gen으로 분류하면 결국 빨리 소멸될 객체와 아닌 객체를 구분할 수 있는 효과
+            * 어차피 안 없어질 가능성이 높은 객체에 대해 자꾸만 GC check를 할 필요가 없어짐 
+            * 또한, young gen의 객체는 대부분 빨리 unreachable상태가 되기 때문에 mark 과정이 효율적으로 발생하게 됨
+    * young gen을 또 3등분 한 것도 minor GC를 효율적으로 하기 위함임
+        * 실제로 minor gc는 young gen의 2/3만 바라보고 발생하게 되어서 더 효율적 
+    * minor gc
+        * stop the world에 대한 오버해드가 적다
+    * major gc
+        * stop the world에 대한 오버해드가 크다
+        * gc해야 하는 heap영역(old gen)자체가 크고 대부분 reachable일 가능성이 높기 때문  
 
+
+    * GC가 될때 살아남은 객체는 age가 하나씩 증가한다.
+    * age가 일정 수준 이상이 된 객체는 old gen으로 promotion된다.
+        * 이 임계값은 사용자가 설정할 수 있음 => `튜닝 포인트`
