@@ -263,7 +263,8 @@
         * old gen영역이 가득 찰 때 마다 발생
         * stop the world에 대한 오버해드가 크다
         * gc해야 하는 heap영역(old gen)자체가 크고 대부분 reachable일 가능성이 높기 때문  
-
+        * soft leak이 발생할 경우 결국 참조되고 있는 객체의 age가 증가하여 old gen에 누적될 것이고 old gen에 gc를 아무리 해도 이것들은 reachable하기 때문에 GC대상이 아니다
+            * 이러한 이유로 old gen이 항상 가득 차게 되고 major gc가 계속 발생하게 되어 성능에 치명적인 영향을 줄 것임!
 
     * GC가 될때 살아남은 객체는 age가 하나씩 증가한다.
     * age가 일정 수준 이상이 된 객체는 old gen으로 promotion된다.
