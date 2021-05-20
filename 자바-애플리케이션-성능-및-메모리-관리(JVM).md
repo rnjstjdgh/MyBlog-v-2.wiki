@@ -239,6 +239,16 @@
 * finalize method
     * java 9부터 deprecate됨
     * 왜?
+        * https://brunch.co.kr/@oemilk/122 참고
+        * finalize는 GC로 인해 객체가 소멸되기 직전에 수행됨
+            * GC와 밀접한 관련
+            * GC는 전적으로 JVM의 권한
+            * 따라서 user code가 finalize method에 들어가는 것은 말이 안됨
+            * finalized method에 무한 루프를 넣으면 GC Thread가 해당 메소드에서 무한루프에 빠짐 => GC 장애 발생 (더군다나 finalize method에선 에러도 발생이 안됨)
+
+* java에선 memory leak이 불가능하다!
+    * 왜>?
         * 
+
 
 
