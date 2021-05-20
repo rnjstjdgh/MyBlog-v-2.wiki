@@ -210,6 +210,12 @@
     * [string pool == hashMap]이라고 했을 때, hashmap의 버킷 숫자는 string pool검색 속도와 메모리 사용 량의 trade off가 있을 지점임
         * => 튜닝 요소
 
+...........
 
+## 11. GC 소개
+* 기본 개념
+* 어떻게 java가 참조되지 않는 힙 객체를 알 수 있을까?
+    1.  stack으로 부터 이어지는 참조가 있는지 마킹하는 방식(unreachable object를 찾아 마킹하는 방식)
+    2.  모든 heap 객체가 자신에 대한 참조 count를 가지는 방식
 
 
