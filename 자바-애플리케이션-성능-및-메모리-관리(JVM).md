@@ -146,6 +146,7 @@
 ## 9. The Metaspace and internal JVM memory optimisation
 
 * Metaspace란?
+    * `우선은 metaspace와 GC는 무관하다고 이해하는게 맞는듯!`
     * 백기선님 강의의 메소드 영역을 의미하는 듯
     * ![image](https://user-images.githubusercontent.com/41561652/118812047-abd94b00-b8e8-11eb-8200-6d8dab336e5c.png)
     * ![image](https://user-images.githubusercontent.com/41561652/118812077-b4318600-b8e8-11eb-8168-999485df7973.png)
@@ -153,9 +154,7 @@
     * 추측으로는...
         * jvm은 동적으로 클래스를 로딩한다.(즉, 런타임에 필요한 순간에 로딩)
         * 로딩 될 때 클래스 정보는 Metaspace에 저장된다.
-        * 즉, Metaspace에 지금 사용중인 메모리 양을 보면 얼마나 많은 클래스가 런타임에 로딩되어 있는지 알 수 있다.
-        * `아마 이 정보가 GC 의 발생 기준으로 사용되는 것 같다`
-        * 또한, 백기선님 사진 자료는 jvm 스팩을 정의해 둔 것일 뿐임 => 메소드 영역의 스팩을 구현한 것을 Metaspace라고 일단 이해하자
+        * 백기선님 사진 자료는 jvm 스팩을 정의해 둔 것일 뿐임 => 메소드 영역의 스팩을 구현한 것을 Metaspace라고 일단 이해하자 `이게 맞는듯`
             * 참고 자료: 
                 * https://stackoverflow.com/questions/50163218/is-method-area-still-present-in-java-8
                 * https://syundev.tistory.com/222
@@ -169,17 +168,6 @@
         * ![image](https://user-images.githubusercontent.com/41561652/118933799-99acea80-b984-11eb-86f9-7586b68a720a.png)
         * 위 표에서 처럼 
 ----------------------------
-
-
-
-
-
-
-
-
-
-
-
 
 
 * 객체는 항상 힙에 생성될까?
@@ -266,9 +254,13 @@
             * 또한, young gen의 객체는 대부분 빨리 unreachable상태가 되기 때문에 mark 과정이 효율적으로 발생하게 됨
     * young gen을 또 3등분 한 것도 minor GC를 효율적으로 하기 위함임
         * 실제로 minor gc는 young gen의 2/3만 바라보고 발생하게 되어서 더 효율적 
+
     * minor gc
+        * eden영역이 가득 찰 때 마다 발생
+        * 발생할 때 마다 살아남은 객체를 s0 또는 s1으로 이동(둘중 하나는 반드시 비어있어야 한다)
         * stop the world에 대한 오버해드가 적다
     * major gc
+        * old gen영역이 가득 찰 때 마다 발생
         * stop the world에 대한 오버해드가 크다
         * gc해야 하는 heap영역(old gen)자체가 크고 대부분 reachable일 가능성이 높기 때문  
 
