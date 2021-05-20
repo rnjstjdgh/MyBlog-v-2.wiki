@@ -157,6 +157,28 @@
         * `아마 이 정보가 GC 의 발생 기준으로 사용되는 것 같다`
         * 또한, 백기선님 사진 자료는 jvm 스팩을 정의해 둔 것일 뿐임 => 메소드 영역의 스팩을 구현한 것을 Metaspace라고 일단 이해하자
             * 참고 자료: https://stackoverflow.com/questions/50163218/is-method-area-still-present-in-java-8
+        * ![image](https://user-images.githubusercontent.com/41561652/118934384-45563a80-b985-11eb-8e2b-d63a394fef9d.png)
+            * https://sergiomartinrubio.com/articles/java-memory-model-overview/
+---------------------------- 
+* 정리
+    1. jvm 스팩에는 method영역이 있다.
+    2. 해당 스팩은 스팩일 뿐 너무 연연하지 말것! => 구현에 집중하자
+    3. 즉, permGen => metaspace로의 이전에 대해서 집중하자
+        * ![image](https://user-images.githubusercontent.com/41561652/118933799-99acea80-b984-11eb-86f9-7586b68a720a.png)
+        * 위 표에서 처럼 
+----------------------------
+
+
+
+
+
+
+
+
+
+
+
+
 
 * 객체는 항상 힙에 생성될까?
     * 우선, 기본적으로는 힙에 생성됨
