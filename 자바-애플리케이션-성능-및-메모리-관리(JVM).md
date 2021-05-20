@@ -200,3 +200,16 @@
             * ![image](https://user-images.githubusercontent.com/41561652/118900959-1fad3f00-b94d-11eb-9814-5a9e64934b03.png)
     * 이러한 string pool은 java 8 이상부턴 힙에 있다.(그 전에는 perm Gen에 있었음) => String pool도 GC 대상
  
+
+
+## 10. JVM의 메모리 설정 조정
+
+* (heap에 있는) String pool의 실채
+    * string pool은 hashmap구조임(key값은 stringObject.getHashCode()로 갖는 hashmap)
+    * java hashmap은 buket으로 접근하고 동일한 buket의 원소는 이진트리로 최적화 되어 있음 => 검색에 최적화
+    * [string pool == hashMap]이라고 했을 때, hashmap의 버킷 숫자는 string pool검색 속도와 메모리 사용 량의 trade off가 있을 지점임
+        * => 튜닝 요소
+
+
+
+
