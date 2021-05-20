@@ -156,7 +156,9 @@
         * 즉, Metaspace에 지금 사용중인 메모리 양을 보면 얼마나 많은 클래스가 런타임에 로딩되어 있는지 알 수 있다.
         * `아마 이 정보가 GC 의 발생 기준으로 사용되는 것 같다`
         * 또한, 백기선님 사진 자료는 jvm 스팩을 정의해 둔 것일 뿐임 => 메소드 영역의 스팩을 구현한 것을 Metaspace라고 일단 이해하자
-            * 참고 자료: https://stackoverflow.com/questions/50163218/is-method-area-still-present-in-java-8
+            * 참고 자료: 
+                * https://stackoverflow.com/questions/50163218/is-method-area-still-present-in-java-8
+                * https://syundev.tistory.com/222
         * ![image](https://user-images.githubusercontent.com/41561652/118934384-45563a80-b985-11eb-8e2b-d63a394fef9d.png)
             * https://sergiomartinrubio.com/articles/java-memory-model-overview/
 ---------------------------- 
