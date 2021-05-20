@@ -157,6 +157,16 @@
     * 다만, 똑똑한 JVM이 알아서 분석해서 stack에 객체를 할당하는 경우는 있을 수 있음
 
 * string pool
-    * 
+    * java에서 String은 immutable 한 객체임
+    * 따라서 다음과 같은 일이 발생
+        * ![image](https://user-images.githubusercontent.com/41561652/118899859-ad3b5f80-b94a-11eb-88e0-918fb152ea4c.png)
+        * 즉, 동일한 String 객체의 경우 힙에는 하나만 인스턴스화 되고 이에 대한 참조만 공유하는 방식을 java에서는 사용(성능상 이익)
+    * JVM은 일반적으로 할당되는 String 객체에 대해선 자체적인 String pool을 만들어 동일한 String 객체에 대한 참조만 제공
+    * 특별히 같은 내용의 다른 String 객체를 인스턴스화 하고 싶다면 새로운 String을 copy해야 한다.
+        * ![image](https://user-images.githubusercontent.com/41561652/118900812-cfce7800-b94c-11eb-9488-9818f0a0d25f.png)
+        * 이런 경우에서도 JVM이 선택적으로 String을 하나만 인스턴스화 하는 최적화를 만들 때도 있음!
+        * 또는 명시적으로 intern()을 호출해 copy가 생성되는 경우, copy를 만들지 않고 string pool에서 찾아보고 있으면 그걸 참조하도록 할 수 있음
+            * https://www.latera.kr/blog/2019-02-09-java-string-intern/
+            * ![image](https://user-images.githubusercontent.com/41561652/118900959-1fad3f00-b94d-11eb-9814-5a9e64934b03.png)
 
  
