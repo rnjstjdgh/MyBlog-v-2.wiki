@@ -275,7 +275,7 @@
 * major gc가 적게 일어날 수록 좋다는 관점으로 접근
 * 해당 applicaton의 객체의 생명 주기에 맞춰서 튜닝을 해 줘야 한다.
 
-1.  Edan영역 조정
+1.  [young gen | old gen]영역 조정
     * 늘리면 
         * 장점: minor gc가 더 적게 발생 => young 객체들의 age가 천천히 올라감 => old gen이 느리게 차오름 
         * 단점: old gen영역이 줄어 듬 => 빨리 old gen이 바닥날 수 있음
