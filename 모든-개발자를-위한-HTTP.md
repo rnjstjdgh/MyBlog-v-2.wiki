@@ -16,6 +16,11 @@ Q) 어떻게 복잡한 인터넷 망을 거쳐서 내 컴퓨터에서 다른 컴
 * 나머지 내용은 강좌 참고
 
 
+* TCP vs UDP
+    * ![image](https://user-images.githubusercontent.com/41561652/119611131-3cf27980-be35-11eb-85d5-6d33b0b1ee4c.png)
+
+
+
 # 2021-05-22 공부내용
 
 * 모든 개발자를 위한 HTTP 웹 기본 지식(https://www.inflearn.com/course/http-%EC%9B%B9-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC/dashboard)
