@@ -21,7 +21,7 @@
         * 이 비슷한 부분을 프레임워크로 지원할 수 있을까?
     4.  추후 이를 더 고도화 하여 mvc 프레임워크 등장(mvc패턴 자동화)
 
-### spring web mvc vs spring web flux
+### spring web mvc vs spring web flux(OS thread & Context switching 개념과 연관)
 1.  Web MVC
 * 서블릿 위에서 돌아가는 프레임워크
 * 서블릿 컨테이너가 제공하는 HttpServletRequest나 멀티 스레드를 그대로 사용가능
